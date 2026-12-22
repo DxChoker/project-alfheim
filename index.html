@@ -85,7 +85,7 @@
     .category .symbol { font-size: 27px; }
     .category h3 { margin: 9px 0 5px; color: var(--purple); font-size: 17px; }
     .category p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .content-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 15px; margin-top: 20px; }
+    .content-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
     .panel { padding: 20px; min-width: 0; }
     .panel h2 { color: var(--gold); font-size: 19px; margin: 0 0 15px; }
     .muted { color: var(--muted); }
@@ -103,7 +103,7 @@
     details p { color: var(--muted); font-size: 13px; line-height: 1.6; }
     footer { margin: 28px 3vw 0; padding: 22px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 12px; }
     .hidden { display: none !important; }
-    @media (max-width: 1050px) { .grid { grid-template-columns: repeat(2,1fr); } .content-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1050px) { .grid { grid-template-columns: repeat(2,1fr); } }
     @media (max-width: 700px) {
       .topbar { flex-wrap: wrap; gap: 12px; padding: 12px 4vw; }
       .brand { min-width: 0; flex: 1; } .server-info { display: none; }
@@ -128,7 +128,7 @@
       <span><strong>PROJECT ALFHEIM</strong><small>WIKI OFICIAL · SYLPH & SPRIGGAN</small></span>
     </a>
     <div class="search"><input id="searchInput" type="search" placeholder="Buscar en la wiki..." aria-label="Buscar en la wiki"></div>
-    <div class="server-info"><strong>PROJECT ALFHEIM</strong>Java / Bedrock · IP:projectalfheim.seedloaf.gg · Versión:1.7+</div>
+    <div class="server-info"><strong>PROJECT ALFHEIM</strong>Java / Bedrock · IP: [projectalfheim.seedloaf.gg] · Versión: [1.7+]</div>
   </header>
 
   <div class="layout">
@@ -140,14 +140,13 @@
           <a href="#comandos">⌘ Comandos</a>
           <a href="#plugins">▣ Plugins</a>
           <a href="#kits">🎁 Kits</a>
-          <a href="#razas">✧ Razas</a>
           <a href="#ayuda">? Ayuda</a>
         </nav>
       </div>
       <div class="side-note">
         <strong>¿NECESITAS AYUDA?</strong>
         <p>Únete a nuestra comunidad y contacta con el equipo de soporte.</p>
-        <p>Discord: <b>https://discord.gg/aq7JEfArA4</b></p>
+        <p>Discord: <b>[https://discord.gg/aq7JEfArA4]</b></p>
       </div>
     </aside>
 
@@ -168,16 +167,10 @@
         <a class="category searchable" href="#comandos"><div class="symbol">⌘</div><h3>Comandos</h3><p>Lista de comandos disponibles y cómo utilizarlos.</p></a>
         <a class="category searchable" href="#plugins"><div class="symbol">▣</div><h3>Plugins</h3><p>Funciones, características y guías de los plugins.</p></a>
         <a class="category searchable" href="#kits"><div class="symbol">🎁</div><h3>Kits</h3><p>Equipamiento inicial y recompensas diarias de cada raza.</p></a>
-        <a class="category searchable" href="#razas"><div class="symbol">🧚</div><h3>Razas</h3><p>Conoce a los Sylph y los Spriggan.</p></a>
         <a class="category searchable" href="#ayuda"><div class="symbol">?</div><h3>Ayuda</h3><p>Preguntas frecuentes y solución de problemas.</p></a>
       </section>
 
       <div class="content-grid">
-        <section class="panel searchable">
-          <h2>📢 Anuncios y novedades</h2>
-          <div class="notice"><b>[TÍTULO DEL ANUNCIO]</b><br>[Escribe aquí noticias, actualizaciones, mantenimientos o novedades del servidor.]<br><small>[FECHA]</small></div>
-          <p class="muted">Puedes duplicar este bloque para agregar más anuncios.</p>
-        </section>
         <section class="panel searchable">
           <h2>⌘ Comandos populares</h2>
           <table>
@@ -305,9 +298,45 @@
         <div class="notice" style="margin-top:15px"><b>Nota:</b> El kit inicial tiene Delay -1 y es de un solo uso por jugador. Los kits diarios se pueden reclamar una vez cada 24 horas. Los nombres exactos de los kits diarios deben confirmarse con la configuración del plugin.</div>
       </section>
 
-      <section class="page-section panel searchable" id="razas">
-        <h2>✧ Razas de Alfheim</h2>
-        <p class="muted">Dos pueblos, dos identidades y una misma tierra. Consulta aquí sus características, habilidades y reglas.</p>
-        <div class="two-col">
-          <div class="placeholder" style="border-color:#5b9650;background:rgba(73,125,58,.12);color:#b9e2a9"><b style="color:#8fcf72">SYLPH · VERDE</b><p>[Historia, características, habilidades, apariencia y ventajas de la raza Sylph.]</p><p><b>Líder:</b> Elmaxpro7</p></div>
-          <div class="placeholder" style="border-color:#79529b;background:rgba(93,53,125,.13);color:#d8c0ed"><b style="color:#b98be8">SPRIGGAN · NEGRO Y PÚRPURA</b><p>[Historia, características, habilidades, apariencia
+      <section class="page-section panel searchable" id="ayuda">
+        <h2>? Preguntas frecuentes y soporte</h2>
+        <details><summary>¿Dónde puedo consultar los comandos?</summary><p>En la sección <a href="#comandos">Comandos</a> de esta wiki.</p></details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div><b>PROJECT ALFHEIM</b> · Wiki oficial</div>
+    <p>La tierra de las hadas · Sylph y Spriggan. · [AÑO] · Versión de la wiki: [NÚMERO]</p>
+    <p>Contenido sujeto a cambios por la administración del servidor.</p>
+  </footer>
+
+  <script>
+    // Buscador: filtra las tarjetas y secciones que contienen el texto escrito.
+    const searchInput = document.getElementById('searchInput');
+    const searchableItems = document.querySelectorAll('.searchable');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase('es');
+      searchableItems.forEach(item => {
+        const matches = item.textContent.toLocaleLowerCase('es').includes(query);
+        item.classList.toggle('hidden', Boolean(query) && !matches);
+      });
+    });
+
+    // Resalta la sección correspondiente al enlace seleccionado o al hash actual.
+    const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+
+    function updateActiveLink() {
+      const currentHash = window.location.hash || '#inicio';
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === currentHash);
+      });
+    }
+
+    navLinks.forEach(link => link.addEventListener('click', updateActiveLink));
+    window.addEventListener('hashchange', updateActiveLink);
+    updateActiveLink();
+  </script>
+</body>
+</html>
