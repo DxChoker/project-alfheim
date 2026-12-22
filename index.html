@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wiki oficial de Project Alfheim, servidor de Minecraft">
+  <title>Project Alfheim | Wiki Oficial</title>
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --panel: #151720;
+      --panel-2: #1b1e2a;
+      --border: #393344;
+      --gold: #8fcf72; /* Sylph: verde */
+      --purple: #a879df; /* Spriggan: púrpura */
+      --text: #eee9e1;
+      --muted: #aaa5b2;
+      --green: #8fcf72;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 18% 0%, rgba(78,130,65,.22) 0, transparent 32%),
+        radial-gradient(ellipse at 85% 8%, rgba(112,65,155,.25) 0, transparent 34%),
+        linear-gradient(145deg, #070a08, #0c0d12 55%, #100c16);
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5; display: flex; align-items: center;
+      gap: 22px; padding: 14px 4vw; background: rgba(10,11,16,.94);
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 46px; height: 46px;
+      border: 2px solid var(--green); border-radius: 12px; color: var(--purple);
+      background: linear-gradient(135deg, #14251a, #24172e); font-size: 24px; font-weight: 900;
+    }
+    .brand strong { display: block; font-family: Georgia, serif; font-size: 19px; letter-spacing: 2px; }
+    .brand small { color: var(--gold); letter-spacing: 2px; font-size: 9px; }
+    .search { flex: 1; max-width: 560px; position: relative; }
+    .search input {
+      width: 100%; padding: 12px 16px; color: var(--text); background: #171923;
+      border: 1px solid #4b4357; border-radius: 7px; outline: none;
+    }
+    .server-info { margin-left: auto; text-align: right; font-size: 12px; color: var(--muted); }
+    .server-info strong { color: var(--gold); display: block; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 26px; max-width: 1500px; margin: auto; padding: 26px 3vw; }
+    aside { align-self: start; position: sticky; top: 88px; }
+    .nav-box, .side-note, .panel, .category, .hero, .footer-box {
+      background: linear-gradient(145deg, rgba(27,29,40,.96), rgba(16,17,24,.96));
+      border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+    .nav-title { padding: 16px 15px 8px; color: var(--gold); font-size: 11px; letter-spacing: 2px; font-weight: 800; }
+    nav a { display: block; padding: 11px 15px; color: #d6d1dc; border-top: 1px solid rgba(255,255,255,.04); font-size: 14px; }
+    nav a:hover, nav a.active { color: #fff; background: linear-gradient(90deg, rgba(75,112,57,.25), rgba(65,39,83,.22)); border-left: 3px solid var(--green); padding-left: 12px; }
+    .side-note { margin-top: 16px; padding: 16px; font-size: 13px; color: var(--muted); }
+    .side-note strong { color: var(--purple); display: block; margin-bottom: 7px; }
+    main { min-width: 0; }
+    .hero {
+      min-height: 300px; display: flex; align-items: center; padding: clamp(25px, 5vw, 60px);
+      background:
+        linear-gradient(90deg, rgba(10,10,16,.96), rgba(12,10,18,.72), rgba(12,10,18,.2)),
+        url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85") center/cover;
+      overflow: hidden;
+    }
+    .hero-content { max-width: 620px; }
+    .eyebrow { color: var(--gold); letter-spacing: 4px; font-size: 11px; font-weight: 800; }
+    h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+    h1 { margin: 12px 0; font-size: clamp(35px, 5vw, 58px); line-height: 1.02; }
+    .hero p { color: #d2ccd5; max-width: 520px; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 5px; border: 1px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 13px; }
+    .btn.primary { background: #6c4a20; color: #fff; }
+    .section-head { display: flex; align-items: center; gap: 15px; margin: 30px 0 14px; }
+    .section-head h2 { margin: 0; color: var(--gold); letter-spacing: 2px; font-size: 21px; }
+    .section-head span { height: 1px; flex: 1; background: linear-gradient(90deg, var(--purple), transparent); }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; }
+    .category { padding: 19px 15px; min-height: 155px; transition: .2s; }
+    .category:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .category .symbol { font-size: 27px; }
+    .category h3 { margin: 9px 0 5px; color: var(--purple); font-size: 17px; }
+    .category p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .content-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 15px; margin-top: 20px; }
+    .panel { padding: 20px; min-width: 0; }
+    .panel h2 { color: var(--gold); font-size: 19px; margin: 0 0 15px; }
+    .muted { color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; color: var(--gold); background: linear-gradient(90deg, #1b3020, #2b1d39); }
+    th, td { padding: 10px 9px; border-bottom: 1px solid #34313e; }
+    code { color: #d7b2ff; background: #292133; padding: 3px 6px; border-radius: 4px; }
+    .notice { padding: 13px; border-left: 3px solid var(--green); background: linear-gradient(90deg, rgba(56,91,47,.18), rgba(72,43,95,.18)); color: #d4cbdc; font-size: 13px; line-height: 1.6; }
+    .placeholder { border: 1px dashed #665477; border-radius: 7px; padding: 14px; color: #b9a9c7; background: rgba(93,65,116,.10); font-size: 13px; }
+    .page-section { scroll-margin-top: 95px; margin-top: 30px; }
+    .page-section h2 { color: var(--gold); letter-spacing: 1px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    details { border: 1px solid var(--border); border-radius: 7px; padding: 12px 14px; margin: 9px 0; background: #171923; }
+    summary { cursor: pointer; color: #e4c6ff; font-weight: 650; }
+    details p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    footer { margin: 28px 3vw 0; padding: 22px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 12px; }
+    .hidden { display: none !important; }
+    @media (max-width: 1050px) { .grid { grid-template-columns: repeat(2,1fr); } .content-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) {
+      .topbar { flex-wrap: wrap; gap: 12px; padding: 12px 4vw; }
+      .brand { min-width: 0; flex: 1; } .server-info { display: none; }
+      .search { order: 3; flex-basis: 100%; max-width: none; }
+      .layout { display: block; padding: 15px 4vw; }
+      aside { position: static; margin-bottom: 15px; }
+      nav { display: grid; grid-template-columns: repeat(2,1fr); }
+      .nav-title { grid-column: 1/-1; }
+      nav a { font-size: 12px; padding: 10px; }
+      .hero { min-height: 270px; padding: 25px; }
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+      .category { padding: 13px 10px; min-height: 145px; }
+      .two-col { grid-template-columns: 1fr; }
+      table { font-size: 11px; } th,td { padding: 8px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark">✧</span>
+      <span><strong>PROJECT ALFHEIM</strong><small>WIKI OFICIAL · SYLPH & SPRIGGAN</small></span>
+    </a>
+    <div class="search"><input id="searchInput" type="search" placeholder="Buscar en la wiki..." aria-label="Buscar en la wiki"></div>
+    <div class="server-info"><strong>PROJECT ALFHEIM</strong>Java / Bedrock · IP:projectalfheim.seedloaf.gg · Versión:1.7+</div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div class="nav-box">
+        <div class="nav-title">GUÍA DEL SERVIDOR</div>
+        <nav>
+          <a class="active" href="#inicio">⌂ Inicio</a>
+          <a href="#comandos">⌘ Comandos</a>
+          <a href="#plugins">▣ Plugins</a>
+          <a href="#kits">🎁 Kits</a>
+          <a href="#razas">✧ Razas</a>
+          <a href="#ayuda">? Ayuda</a>
+        </nav>
+      </div>
+      <div class="side-note">
+        <strong>¿NECESITAS AYUDA?</strong>
+        <p>Únete a nuestra comunidad y contacta con el equipo de soporte.</p>
+        <p>Discord: <b>https://discord.gg/aq7JEfArA4</b></p>
+      </div>
+    </aside>
+
+    <main id="inicio">
+      <section class="hero searchable">
+        <div class="hero-content">
+          <div class="eyebrow">LA TIERRA DE LAS HADAS</div>
+          <h1>PROJECT<br>ALFHEIM</h1>
+          <p>Bienvenido a la guía oficial de Project Alfheim. Descubre sus pueblos, domina sus sistemas, conoce sus plugins y encuentra todo lo necesario para forjar tu propia historia.</p>
+          <div class="actions">
+            <a class="btn primary" href="#comandos">VER COMANDOS</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head"><h2>EXPLORA ALFHEIM</h2><span></span></div>
+      <section class="grid">
+        <a class="category searchable" href="#comandos"><div class="symbol">⌘</div><h3>Comandos</h3><p>Lista de comandos disponibles y cómo utilizarlos.</p></a>
+        <a class="category searchable" href="#plugins"><div class="symbol">▣</div><h3>Plugins</h3><p>Funciones, características y guías de los plugins.</p></a>
+        <a class="category searchable" href="#kits"><div class="symbol">🎁</div><h3>Kits</h3><p>Equipamiento inicial y recompensas diarias de cada raza.</p></a>
+        <a class="category searchable" href="#razas"><div class="symbol">🧚</div><h3>Razas</h3><p>Conoce a los Sylph y los Spriggan.</p></a>
+        <a class="category searchable" href="#ayuda"><div class="symbol">?</div><h3>Ayuda</h3><p>Preguntas frecuentes y solución de problemas.</p></a>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel searchable">
+          <h2>📢 Anuncios y novedades</h2>
+          <div class="notice"><b>[TÍTULO DEL ANUNCIO]</b><br>[Escribe aquí noticias, actualizaciones, mantenimientos o novedades del servidor.]<br><small>[FECHA]</small></div>
+          <p class="muted">Puedes duplicar este bloque para agregar más anuncios.</p>
+        </section>
+        <section class="panel searchable">
+          <h2>⌘ Comandos populares</h2>
+          <table>
+            <thead><tr><th>Comando</th><th>Función</th></tr></thead>
+            <tbody>
+              <tr><td><code>/kit [spriggan/sylph]</code></td><td>Reclamar kit de raza</td></tr>
+              <tr><td><code>/backpack open</code></td><td>Abrir mochila</td></tr>
+              <tr><td><code>/home [lugar]</code></td><td>Ir a un hogar</td></tr>
+              <tr><td><code>/tpa [jugador]</code></td><td>Solicitar teletransporte</td></tr>
+              <tr><td><code>/planear2</code></td><td>Activar planeo</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="page-section panel searchable" id="comandos">
+        <h2>⌘ Lista de comandos</h2>
+        <p class="muted">Comandos registrados para los jugadores de Project Alfheim. Los argumentos entre corchetes representan datos que debes sustituir.</p>
+        <div class="two-col">
+          <div>
+            <h3>🎒 Kits</h3>
+            <table><thead><tr><th>Comando</th><th>Función</th></tr></thead><tbody>
+              <tr><td><code>/kit [spriggan/sylph]</code></td><td>Reclamar el kit inicial de tu raza.</td></tr>
+              <tr><td><code>/kit [spriggansylph_dirio]</code></td><td>Comando indicado para reclamar el kit diario. Verifica el nombre exacto en el servidor.</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <h3>🪂 Planeo</h3>
+            <table><thead><tr><th>Comando</th><th>Función</th></tr></thead><tbody>
+              <tr><td><code>/planear2</code></td><td>Activar el sistema de planeo.</td></tr>
+              <tr><td><code>/planear2 cancelar</code></td><td>Cancelar el planeo.</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <h3>🎒 Mochila</h3>
+            <table><thead><tr><th>Comando</th><th>Función</th></tr></thead><tbody>
+              <tr><td><code>/backpack open</code></td><td>Abrir la mochila personal.</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <h3>🏠 Hogares</h3>
+            <table><thead><tr><th>Comando</th><th>Función</th></tr></thead><tbody>
+              <tr><td><code>/home [lugar]</code></td><td>Teletransportarse al hogar indicado.</td></tr>
+              <tr><td><code>/sethome [nombre]</code></td><td>Guardar un hogar con ese nombre.</td></tr>
+              <tr><td><code>/delhome [home]</code></td><td>Eliminar un hogar guardado.</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <h3>🤝 Teletransporte a jugadores</h3>
+            <table><thead><tr><th>Comando</th><th>Función</th></tr></thead><tbody>
+              <tr><td><code>/tpa [jugador]</code></td><td>Enviar una solicitud de teletransporte.</td></tr>
+              <tr><td><code>/tpacept</code></td><td>Aceptar una solicitud. Verifica la escritura exacta del comando.</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section panel searchable" id="plugins">
+        <h2>▣ Plugins instalados</h2>
+        <p class="muted">Estos son los plugins registrados para Project Alfheim. Las funciones se describen de forma general; los comandos y permisos específicos pueden variar según la configuración del servidor.</p>
+        <div class="two-col">
+          <div class="placeholder"><b>Backpack Plus</b><p>Sistema de mochilas para guardar y transportar objetos adicionales.</p><p><b>Comando conocido:</b> <code>/backpack open</code></p></div>
+          <div class="placeholder"><b>GravesX</b><p>Gestión de tumbas o recuperación de objetos tras la muerte del jugador.</p><p><b>Comandos:</b> [AGREGAR SI APLICA]</p></div>
+          <div class="placeholder"><b>Planear</b><p>Sistema de planeo para desplazarse por el mundo.</p><p><b>Comandos:</b> <code>/planear2</code>, <code>/planear2 cancelar</code></p></div>
+          <div class="placeholder"><b>ReviveMe</b><p>Plugin relacionado con la reanimación o recuperación de jugadores.</p><p><b>Funcionamiento y condiciones:</b> [AGREGAR]</p></div>
+          <div class="placeholder"><b>EssentialsX</b><p>Herramientas generales del servidor, como hogares y teletransporte.</p><p><b>Comandos conocidos:</b> <code>/home</code>, <code>/sethome</code>, <code>/delhome</code>, <code>/tpa</code></p></div>
+          <div class="placeholder"><b>LuckPerms</b><p>Administración de grupos, rangos y permisos de los jugadores.</p><p><b>Rangos y permisos públicos:</b> [AGREGAR]</p></div>
+        </div>
+      </section>
+
+      <section class="page-section panel searchable" id="kits">
+        <h2>🎁 Kits de raza y recompensas diarias</h2>
+        <p class="muted">Cada jugador puede reclamar el kit inicial correspondiente a su raza una sola vez. Los kits diarios tienen un tiempo de espera de 24 horas.</p>
+        <div class="two-col">
+          <div class="placeholder" style="border-color:#5b9650;background:rgba(73,125,58,.12);color:#c8e9bd">
+            <h3 style="color:#8fcf72">🌿 KIT SYLPH</h3>
+            <p><b>Delay:</b> -1 · Único, una vez por jugador.</p>
+            <h4>Armadura del Viento</h4>
+            <ul>
+              <li><b>Casco del Viento:</b> casco de cuero verde (40, 200, 60). Respiración III, Protección contra Proyectiles II, Irrompibilidad III.</li>
+              <li><b>Pechera del Viento:</b> pechera de cuero verde (40, 200, 60). Protección I, Irrompibilidad III.</li>
+              <li><b>Pantalón del Viento:</b> pantalones de cuero verde (40, 200, 60). Protección I, Irrompibilidad III.</li>
+              <li><b>Botas Sylph:</b> botas de cuero verde (40, 200, 60). Caída de Pluma IV, Agilidad Acuática II, Irrompibilidad III.</li>
+            </ul>
+            <h4>Armas</h4>
+            <ul>
+              <li><b>Espada Esmeralda:</b> espada de hierro. Filo I, Irrompibilidad II.</li>
+              <li><b>Arco Sylph:</b> arco. Poder III, Irrompibilidad II.</li>
+              <li>Flechas ×64.</li>
+            </ul>
+            <h4>Consumibles y efectos</h4>
+            <ul><li>Pollo asado ×16.</li><li>Velocidad II durante 300 segundos (5 minutos).</li></ul>
+          </div>
+          <div class="placeholder" style="border-color:#79529b;background:rgba(93,53,125,.13);color:#e0d0ee">
+            <h3 style="color:#b98be8">🌑 KIT SPRIGGAN</h3>
+            <p><b>Delay:</b> -1 · Único, una vez por jugador.</p>
+            <h4>Armadura de las Sombras</h4>
+            <ul>
+              <li><b>Casco de las Sombras:</b> casco de cuero negro (20, 20, 20). Protección contra Fuego III, Protección contra Explosiones II, Irrompibilidad III.</li>
+              <li><b>Pechera de las Sombras:</b> pechera de cuero negro (20, 20, 20). Protección II, Espinas II, Irrompibilidad III.</li>
+              <li><b>Pantalón de las Sombras:</b> pantalones de cuero negro (20, 20, 20). Protección II, Protección contra Explosiones III, Irrompibilidad III.</li>
+              <li><b>Botas Sprigan:</b> botas de cuero negro (20, 20, 20). Protección contra Fuego III, Irrompibilidad III.</li>
+            </ul>
+            <h4>Armas y herramientas</h4>
+            <ul>
+              <li><b>Daga Obsidiana:</b> espada de hierro. Filo II, Irrompibilidad II.</li>
+              <li><b>Pico del Cazatesoros:</b> pico de hierro. Eficiencia II, Fortuna II, Irrompibilidad II.</li>
+            </ul>
+            <h4>Consumibles y efectos</h4>
+            <ul><li>Filete asado ×16.</li><li>Antorchas ×32.</li><li>Visión Nocturna I durante 300 segundos (5 minutos).</li></ul>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:15px">
+          <div class="placeholder" style="border-color:#5b9650">
+            <h3 style="color:#8fcf72">🌿 KIT SYLPH DIARIO</h3>
+            <p><b>Delay:</b> 86400 segundos (24 horas).</p>
+            <ul><li>Flechas ×32.</li><li>Pan ×16.</li><li>Salto II durante 300 segundos (5 minutos).</li></ul>
+          </div>
+          <div class="placeholder" style="border-color:#79529b">
+            <h3 style="color:#b98be8">🌑 KIT SPRIGGAN DIARIO</h3>
+            <p><b>Delay:</b> 86400 segundos (24 horas).</p>
+            <ul><li>Filete asado ×16.</li><li>Antorchas ×32.</li><li>Visión Nocturna I durante 300 segundos (5 minutos).</li></ul>
+          </div>
+        </div>
+        <div class="notice" style="margin-top:15px"><b>Nota:</b> El kit inicial tiene Delay -1 y es de un solo uso por jugador. Los kits diarios se pueden reclamar una vez cada 24 horas. Los nombres exactos de los kits diarios deben confirmarse con la configuración del plugin.</div>
+      </section>
+
+      <section class="page-section panel searchable" id="razas">
+        <h2>✧ Razas de Alfheim</h2>
+        <p class="muted">Dos pueblos, dos identidades y una misma tierra. Consulta aquí sus características, habilidades y reglas.</p>
+        <div class="two-col">
+          <div class="placeholder" style="border-color:#5b9650;background:rgba(73,125,58,.12);color:#b9e2a9"><b style="color:#8fcf72">SYLPH · VERDE</b><p>[Historia, características, habilidades, apariencia y ventajas de la raza Sylph.]</p><p><b>Líder:</b> Elmaxpro7</p></div>
+          <div class="placeholder" style="border-color:#79529b;background:rgba(93,53,125,.13);color:#d8c0ed"><b style="color:#b98be8">SPRIGGAN · NEGRO Y PÚRPURA</b><p>[Historia, características, habilidades, apariencia
